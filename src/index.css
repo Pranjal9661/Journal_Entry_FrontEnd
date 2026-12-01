@@ -1,1 +1,33 @@
 @import "tailwindcss";
+
+.ball-x {
+
+    position: absolute;
+    bottom: 1.5rem;
+    left: -4rem;
+    z-index: 20;
+    animation: ball-move-x 9s linear infinite;
+}
+
+.ball-y {
+
+    width: 3rem;
+    height: 3rem;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 30% 30%, #fecaca, #ef4444 55%, #991b1b);
+    box-shadow: 0 0 25px rgba(259, 204,21, 0.5);
+    animation: ball-bounce 1.1s infinite;
+}
+
+@keyframes ball-move-x {
+    from { left: -4rem; }
+    to { left: 100%; }
+}
+
+@keyframes ball-bounce {
+    0% , 100% { transform: translate(0); animation-timing-function: ease-out;}
+    50%       { transform: translateY(-16rem); animation-timing-function: ease-in;}
+}
+@media (prefers-reduced-motion: reduce) {
+    .ball-x, .ball-y { animation: none;}
+}

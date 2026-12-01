@@ -13,6 +13,7 @@ import {Routes,Route,useLocation} from "react-router-dom"
 import Register from "./components/Register"
 import Services from "./components/Services"
 import Journal from "./components/Journal"
+import Contact from "./components/Contact"
 
 function Home(){
   return(
@@ -42,7 +43,7 @@ function ScrollToHash() {
 }
 function App() {
   const location = useLocation();
-  const hideSlideShow = location.pathname === "/register";
+  const hideSlideShow = ["/register","/contact"].includes(location.pathname) ;
   return (
     <div className="min-h-screen text-slate-900" >
         {!hideSlideShow && <BackgroundSlideShow />}
@@ -53,9 +54,9 @@ function App() {
           <Route path="/login" element={<Login/>}></Route>
           <Route path="/register" element={<Register/>}></Route>
            <Route path="/journal" element={<Journal/>}></Route>
+            <Route path="/contact" element={<Contact/>}></Route>
          </Routes>
         <Footer></Footer>
-        <h1 className="text-xs">@2026 Copyright </h1>
     </div>
   );
 }

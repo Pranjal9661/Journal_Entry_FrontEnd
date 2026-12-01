@@ -21,7 +21,7 @@ export default function NavBar(){
     <li><Link to="/#services" className={linkStyle}>Services</Link></li>
     <li><Link to="/#about"  className={linkStyle}>About</Link></li>
     <li><Link href="/#pricing"  className={linkStyle}>Pricing</Link></li>
-    <li><Link href="/#contact"  className={linkStyle}>Contact</Link></li>
+    <li><Link to="/contact"  className={linkStyle}>Contact</Link></li>
   </ul>
   <div className="flex items-center gap-2 px-2 py-1 border-2 border-slate-900 rounded-full">
      <Link to="/login" className="px-4 py-1.5 font-medium text-slate-900 hover:text-indigo-600">Login</Link>
