@@ -14,6 +14,7 @@ import Register from "./components/Register"
 import Services from "./components/Services"
 import Journal from "./components/Journal"
 import Contact from "./components/Contact"
+import PaymentSuccess from "./components/PaymentSuccess"
 
 function Home(){
   return(
@@ -55,6 +56,7 @@ function App() {
           <Route path="/register" element={<Register/>}></Route>
            <Route path="/journal" element={<Journal/>}></Route>
             <Route path="/contact" element={<Contact/>}></Route>
+            <Route path="/payment-success" element={<PaymentSuccess/>}></Route>
          </Routes>
         <Footer></Footer>
     </div>

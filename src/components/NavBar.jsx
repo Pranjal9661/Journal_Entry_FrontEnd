@@ -20,7 +20,7 @@ export default function NavBar(){
     <li><Link to="/"  className={linkStyle}>Home</Link></li>
     <li><Link to="/#services" className={linkStyle}>Services</Link></li>
     <li><Link to="/#about"  className={linkStyle}>About</Link></li>
-    <li><Link href="/#pricing"  className={linkStyle}>Pricing</Link></li>
+    <li><Link to="/#pricing"  className={linkStyle}>Pricing</Link></li>
     <li><Link to="/contact"  className={linkStyle}>Contact</Link></li>
   </ul>
   <div className="flex items-center gap-2 px-2 py-1 border-2 border-slate-900 rounded-full">
