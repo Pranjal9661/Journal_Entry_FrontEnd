@@ -15,6 +15,7 @@ import Services from "./components/Services"
 import Journal from "./components/Journal"
 import Contact from "./components/Contact"
 import PaymentSuccess from "./components/PaymentSuccess"
+import { logEvent } from "./utils/clientLogger"
 
 function Home(){
   return(
@@ -32,6 +33,7 @@ function ScrollToHash() {
   const {pathname, hash } = useLocation()
 
   useEffect(() => {
+    logEvent("page_view" , {path: pathname, hash}) // new line
     if(hash) {
       document.querySelector(hash)?.scrollIntoView({behavior:"smooth"})
     }

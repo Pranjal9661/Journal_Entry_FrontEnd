@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {FaCheck } from "react-icons/fa";
+import { logEvent } from "../utils/clientLogger";
 
 const plans = [
 
@@ -54,10 +55,11 @@ export default function Pricing(){
     const navigate = useNavigate();
     const[loadingPlan, setLoadingPlan] = useState(null);
     const [error, setError ] = useState("");
-
+    const checkoutId = crypto.randomUUID;
     const handleCheckout = async (planId) => {
         setError("");
         setLoadingPlan(planId);
+        logEvent("checkout_started", {plan: planId,checkoutId});
 
         try{
             // 1. Load Razorpay's script
@@ -68,13 +70,15 @@ export default function Pricing(){
             const res = await fetch("/api/create-order", {
                 method: "POST",
                 headers: {"Content-Type": "application/json"},
-                body: JSON.stringify({plan:planId}),
+                body: JSON.stringify({plan:planId,checkoutId}),
             });
             const data = await res.json();
 
             if(!res.ok ){
                 throw new Error(data.error || "Could not start payment.");
             }
+
+            logEvent("order_created" , {plan: planId,checkoutId, orderId: data.orderId });
             // Open the Razorpay payment window (UPI, cards, etct.)
 
            const rzp = new window.Razorpay({
@@ -98,11 +102,19 @@ export default function Pricing(){
                     if(!verifyRes.ok || !result.success){
                         throw new Error(result.error || "Payment could not be verified." );
                     }
+                    logEvent("payment_success" , {
+                        plan: result.plan,
+                        checkoutId,
+                        orderId: response.razorpay_order_id,
+                        paymentId: response.razorpay_payment_id,
+                    });
+
                     navigate("/payment-success", {
                         state: {plan: result.plan, paymentId: response.razorpay_payment_id },
                     });
                 }
                 catch (err) {
+                    logEvent("payment_verify_failed" , { plan: planId,checkoutId, message: err.message }, "error"); // NEW 
                     setError(err.message);
                     setLoadingPlan(null);
                 }
@@ -112,6 +124,12 @@ export default function Pricing(){
             modal: { ondismiss: () => setLoadingPlan(null)},
            });
            rzp.on("payment.failed" , (resp) => {
+            logEvent("payment_failed", {
+                plan: planId,
+                checkoutId,
+                reason: resp.error?.description,
+                code: resp.error?.code,
+            },"error");
             setError(resp.error ?.description || "Payment failed. Please try again.");
             setLoadingPlan(null);
            });
@@ -119,6 +137,7 @@ export default function Pricing(){
 
         }
         catch(err){
+            logEvent("checkout_error" , { plan: planId,checkoutId, message: err.message }, "error");
             setError(err.message || "Something went wrong. Please try again.");
             setLoadingPlan(null);
         }
@@ -187,7 +206,7 @@ export default function Pricing(){
             )}
 
             <p className="mt-8 text-center text-sm text-slate-500">
-                Paymentes are processed securely by Razorpay. We nvevr see your UPI PIN.
+                Payments are processed securely by Razorpay. We never see your UPI PIN.
             </p>
             </div>
         </section>

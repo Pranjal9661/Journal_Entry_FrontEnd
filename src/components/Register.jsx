@@ -147,7 +147,7 @@ return (
 
        <button
        type="submit"
-       className="w-full py-3 rounded-xl bh-slate-900 text-white font-semibold hover:bg-indigo-600 transition">
+       className="w-full py-3 rounded-xl bg-slate-900 text-white font-semibold hover:bg-indigo-600 transition">
         Register
        </button>
     </form>
