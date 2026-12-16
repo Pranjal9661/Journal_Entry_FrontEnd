@@ -4,8 +4,11 @@ import Razrorpay from "razorpay";
 import crypto from "crypto";
 import { error } from "console";
 import {logger, httpLogger } from "./logger.js";
+import cors from "cors";
 
 const app = express();
+app.use(cors({ origin: process.env.CLIENT_URL }));
+logger.info({ clientUrl: process.env.CLIENT_URL }, "CORS origin");  // added to check whether the client URL is printed in the logs or not.
 app.use(express.json());
 app.use(httpLogger);
 logger.info({ keyId: process.env.RAZORPAY_KEY_ID }, "Razorpay key loaded");
