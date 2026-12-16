@@ -107,4 +107,8 @@ app.post("/api/log" , (req,res) => {
     res.sendStatus(204);
 })
 const PORT = process.env.PORT || 4242;
+fetch("https://api4.ipify.org")
+  .then((r) => r.text())
+  .then((ip) => logger.info({ outboundIp: ip }, "Server public IPv4"))
+  .catch((err) => logger.warn({ err }, "Could not detect public IP"));
 app.listen(PORT , () => console.log(`Server running on http://localhost:${PORT}`));
