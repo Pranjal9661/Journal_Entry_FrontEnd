@@ -6,7 +6,7 @@ export function logEvent(event, data = {} , level = "info") {
     console[method](`[${level}] ${event}`, data);
 
     try{
-        fetch("/api/log", {
+        fetch(`${API}/api/log`, {
             method: "POST",
             headers: { "Content-Type" : "application/json"},
             body: JSON.stringify({ level, event , data}),

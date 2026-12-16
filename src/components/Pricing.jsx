@@ -39,6 +39,7 @@ const plans = [
         ],
     },
 ];
+const API = import.meta.env.VITE_API_URL || "";
 
 // Loads Razorpay's checkout script once
 function loadRazorpayScript() {
@@ -55,7 +56,7 @@ export default function Pricing(){
     const navigate = useNavigate();
     const[loadingPlan, setLoadingPlan] = useState(null);
     const [error, setError ] = useState("");
-    const checkoutId = crypto.randomUUID;
+    const checkoutId = crypto.randomUUID();
     const handleCheckout = async (planId) => {
         setError("");
         setLoadingPlan(planId);
@@ -67,7 +68,7 @@ export default function Pricing(){
             if(!loaded) throw new Error("Could not load Razorpay. Check your internet. ");
             
             // 2. Ask my server to create an order
-            const res = await fetch("/api/create-order", {
+            const res = await fetch(`${API}/api/create-order`, {
                 method: "POST",
                 headers: {"Content-Type": "application/json"},
                 body: JSON.stringify({plan:planId,checkoutId}),
@@ -93,7 +94,7 @@ export default function Pricing(){
             // Runs after a successful payment
             handler: async (response) => {
                 try {
-                    const verifyRes = await fetch("/api/verify-payment", {
+                    const verifyRes = await fetch(`${API}/api/verify-payment`, {
                         method: "POST",
                         headers: {"Content-Type" : "application/json"},
                         body: JSON.stringify(response),
